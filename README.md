@@ -9,12 +9,6 @@ Personal portfolio — data analyst and machine-learning work, with the numbers.
 - `assets/Sanaka_Sripathi_Rao_Resume_DataScience.pdf` — data-science résumé (ML-first
   summary, skills and project ordering), also linked from the hero and footer.
 - `assets/Sanaka_Sripathi_Rao_Resume_MLEngineer.pdf` — ML-engineer variant, direct-link only.
-- `job-market/index.html` — interactive dashboard built from the real analysis outputs of
-  the [data-job-market](https://github.com/sanakasripathirao/data-job-market) project.
-  Role-family tabs are CSS-only (`:checked` sibling selectors); the bars are CSS widths.
-- `build_dashboard.py` — generates the dashboard page from
-  `projects/job-market/output/*.csv` in the local project tree. Kept in the repo so the
-  page is reproducible rather than hand-edited.
 - `robots.txt` and `sitemap.xml` — crawler metadata for the GitHub Pages site.
 
 ## Preview locally
