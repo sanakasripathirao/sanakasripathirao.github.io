@@ -9,7 +9,7 @@ html, body { margin: 0; padding: 0; }
 
 body {
   width: 210mm;
-  padding: 12mm 14mm 11mm;
+  padding: 12mm 14mm 10mm;
   font-family: Calibri, Carlito, "Segoe UI", Arial, Helvetica, sans-serif;
   font-size: 9.5pt;
   line-height: 1.26;
@@ -38,19 +38,24 @@ h1 {
   font-weight: 700;
 }
 
-.contact { margin: 0 0 .3mm; font-size: 9.3pt; color: #111; }
+.role .pipe { font-weight: 400; color: #555; }
+.role .headline { font-weight: 400; font-size: 9.6pt; color: #222; }
 
-section { margin-top: 2.6mm; }
+.contact { margin: 0 0 .3mm; font-size: 9.3pt; color: #111; }
+.contact a { color: #111; text-decoration: none; }
+
+section { margin-top: 2.4mm; }
 
 h2 {
-  margin: 0 0 1.2mm;
+  margin: 0 0 1mm;
   padding-bottom: .5mm;
   font-size: 9.6pt;
   font-weight: 700;
-  letter-spacing: .08em;
+  letter-spacing: .02em;
   text-transform: uppercase;
   color: #000;
   border-bottom: .6pt solid #8a8a8a;
+  break-after: avoid;
 }
 
 p { margin: 0 0 1mm; }
@@ -58,11 +63,12 @@ p { margin: 0 0 1mm; }
 .skill { margin: 0 0 .5mm; }
 .skill b { font-weight: 700; }
 
-.entry { margin-bottom: 2.2mm; }
+.entry { margin-bottom: 2mm; }
 .entry:last-child { margin-bottom: 0; }
 
 .head { margin: 0; font-size: 10.1pt; }
-.meta { margin: .2mm 0 0; font-size: 8.9pt; color: #1a1a1a; }
+.meta { margin: .2mm 0 0; font-size: 9.2pt; color: #1a1a1a; }
+.meta a { color: #1a1a1a; text-decoration: none; }
 
 ul { margin: .8mm 0 0; padding-left: 4.4mm; }
 li { margin: 0 0 .7mm; }

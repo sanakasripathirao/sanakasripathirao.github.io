@@ -1,22 +1,25 @@
-"""Build the role résumés as ATS-oriented one-page PDFs.
+"""Build the role résumés as ATS-safe, single-column one-page PDFs.
 
 Usage:
     python build_resumes.py
+    python ats_audit.py        # score what was built
 
-Why this is shaped the way it is
---------------------------------
-Applicant tracking systems parse text, not design. So these files are:
+Design rules come from ATS vendor documentation, not from template folklore:
 
-* single column, top to bottom, with no tables, floats or CSS grid
-* standard section names (SUMMARY, TECHNICAL SKILLS, EXPERIENCE, PROJECTS,
-  EDUCATION, CERTIFICATIONS) that parsers look for
-* contact details in the page body, not a header/footer block
-* real selectable text (printed by headless Edge), never text inside images
-* keyword-explicit: each role names its own tools and methods in plain words,
-  with the common alternate spelling in brackets where it helps ("scikit-learn (sklearn)")
+* Greenhouse's "Unsuccessful resume parse" article lists what breaks parsing:
+  images, tables, headers/footers, columned layouts, name or contact details in
+  the header/footer, mixed section formats, unstyled "S U M M A R Y" spacing,
+  and files over 2.5 MB.  https://support.greenhouse.io/hc/en-us/articles/200989175
+* Greenhouse reads .pdf/.doc/.docx/.rtf/.txt, so a text-based PDF is fine.
+* Jobscan's 2025 survey of 380+ recruiters: 99.7% use keyword filters and
+  76.4% start from skills, and resumes carrying the target job title get
+  materially more interview invitations.  Hence the explicit role line.
 
-Nothing here invents a number. Every metric comes from the committed artefacts:
-artifacts/metrics.json in the InternShield repo, and the churn / Olist reports.
+Bullets follow the X-Y-Z shape Google popularised: result, then the number,
+then the method ("Accomplished X as measured by Y by doing Z").
+
+Every metric comes from the committed artefacts (artifacts/metrics.json in the
+InternShield repo, and the churn / Olist reports). Nothing is invented.
 """
 
 from __future__ import annotations
@@ -39,7 +42,9 @@ NAME = "Sanaka Sripathi Rao"
 LOCATION = "Chennai, India"
 PHONE = "+91 70136 30109"
 EMAIL = "sanakasai007@gmail.com"
-PROFILES = "sanakasripathirao.github.io | linkedin.com/in/sanakasripathirao | github.com/sanakasripathirao"
+SITE_URL = "https://sanakasripathirao.github.io"
+LINKEDIN = "https://linkedin.com/in/sanakasripathirao"
+GITHUB = "https://github.com/sanakasripathirao"
 
 EDUCATION = {
     "school": "B.Tech, Data Science and Artificial Intelligence (IBM collaboration program)",
@@ -56,10 +61,10 @@ EXPERIENCE = {
     "dates": "Dec 2026 – Present",
     "bullets": [
         "Cleaned and validated 10,000+ app records and 60,000+ reviews across 33 categories over six "
-        "structured analytics tasks, logging every dropped row so the numbers are auditable.",
-        "Built a within-category composite ranking that corrects for apps holding high ratings on thin "
-        "review volume, then cross-checked review sentiment against star ratings.",
-        "Delivered an interactive dashboard for a non-technical audience and documented the dataset's 2018 "
+        "analytics tasks, logging every dropped row so the numbers can be audited.",
+        "Ranked apps within each category by a composite that corrects for high ratings on thin review "
+        "volume, then cross-checked review sentiment against star ratings.",
+        "Delivered an interactive dashboard to a non-technical audience and documented the dataset's 2018 "
         "snapshot limitation so findings are not over-read.",
     ],
 }
@@ -73,46 +78,45 @@ CERTS = [
 PROJECTS = {
     "internshield": {
         "title": "InternShield — Live Internship Discovery & Scam Screening",
-        "meta": "Python, FastAPI, scikit-learn, TF-IDF, SQLite, JavaScript | "
-        "github.com/sanakasripathirao/internshield | 2026",
+        "tools": "Python, FastAPI, scikit-learn, TF-IDF, SQLite, JavaScript",
+        "url": "https://github.com/sanakasripathirao/internshield",
+        "year": "2026",
         "bullets": {
             "ml": [
-                "Built a live service that ingests 130+ current internships from Greenhouse and Ashby in "
-                "about 12 seconds, scores every description in one batched vectorizer pass, and serves a "
-                "polling dashboard while a 15-minute scheduler re-syncs in the background.",
-                "Trained the scam classifier on 17,880 EMSCAD postings (866 fraudulent) using word 1–2 and "
-                "character 3–5 n-grams plus 14 red-flag features: 0.990 ROC-AUC and 0.931 PR-AUC on 3,576 "
-                "held-out ads at 0.972 precision and 0.798 recall, with the threshold chosen on a "
-                "validation split only.",
-                "Shipped the operational layer: a FastAPI inference endpoint, per-source status and latency, "
-                "removal detection when a complete board stops listing a role, a Docker image, and 16 pytest "
-                "tests covering the policy, expiry, SSRF and database layers.",
+                "Cut full-board ingest to about 12 seconds for 130+ live internships by batching every "
+                "description through one vectorizer pass and re-syncing on a 15-minute scheduler, with no "
+                "restart needed.",
+                "Reached 0.990 ROC-AUC and 0.931 PR-AUC at 97.2% precision and 79.8% recall on 3,576 "
+                "held-out ads by training on 17,880 EMSCAD postings with word 1–2 and character 3–5 "
+                "n-grams plus 14 red-flag features, choosing the threshold on a validation split only.",
+                "Kept the feed honest across 2 live sources by adding per-source status and latency, "
+                "removal detection when a complete board stops listing a role, a Docker image, and 16 "
+                "pytest tests over policy, expiry, SSRF and database behaviour.",
             ],
             "ds": [
-                "Evaluated a fraud classifier under a 4.8% base rate — threshold picked on a validation "
-                "split, holdout scored once — and reported ROC-AUC 0.990, PR-AUC 0.931 and Brier 0.013 "
-                "instead of an accuracy that a 95% majority class would flatter.",
-                "Tested the obvious baseline first: the 14 red-flag rules alone caught 0 of 173 fraudulent "
-                "holdout ads while the model caught 138, so the rules ship as quoted evidence rather than as "
-                "the detector.",
-                "Made the live feed measurable: first- and last-seen timestamps, per-source success and "
-                "latency, and removal detection, so the dashboard separates what is current from what is "
-                "merely stored.",
+                "Reported ROC-AUC 0.990, PR-AUC 0.931 and Brier 0.013 on 3,576 held-out ads by choosing the "
+                "threshold on a validation split and scoring the holdout once, instead of quoting an "
+                "accuracy the 95% majority class would flatter.",
+                "Caught 138 of 173 fraudulent holdout ads at 4 false positives after testing the obvious "
+                "baseline first — the 14 red-flag rules alone caught 0 — so the rules ship as quoted "
+                "evidence rather than as the detector.",
+                "Separated current listings from stored ones by adding first- and last-seen timestamps, "
+                "per-source success and latency, and removal detection, which surfaced unconfigured sources "
+                "honestly instead of faking results.",
             ],
             "ai": [
-                "Built an applied NLP classifier for recruitment fraud — TF-IDF word 1–2 and character 3–5 "
-                "n-grams plus 14 interpretable rule features — reaching 0.990 ROC-AUC and 0.931 PR-AUC on "
-                "3,576 held-out postings.",
-                "Treated explanation as an output: per-token logistic-regression contributions beside the exact "
-                "quoted sentence that matched a rule, with negation handling so \"we will never ask you to pay "
-                "a fee\" is not flagged.",
-                "Hardened the inference surface: SSRF-safe URL fetching with scheme, port, private-IP and "
-                "NAT64 checks, a 2 MB response cap, and a 300-character floor before a fetched page may "
-                "produce a score.",
+                "Reached 0.990 ROC-AUC and 0.931 PR-AUC on 3,576 held-out postings by pairing TF-IDF word "
+                "1–2 and character 3–5 n-grams with 14 interpretable rule features.",
+                "Returned per-token logistic-regression contributions beside the quoted sentence that "
+                "matched a rule, with negation handling so \"we will never ask you to pay a fee\" is not "
+                "flagged.",
+                "Blocked SSRF on user-supplied URLs by checking scheme, port, private-IP and NAT64 ranges, "
+                "capping responses at 2 MB and requiring 300 characters of text before a page can be "
+                "scored.",
             ],
             "analytics": [
-                "Built the measurement layer for a live internship feed — first/last-seen timestamps, "
-                "per-source success, latency and removal detection — so a dashboard can separate current "
+                "Made a live internship feed measurable by adding first- and last-seen timestamps, "
+                "per-source success and latency, and removal detection, so a dashboard separates current "
                 "listings from stale ones.",
                 "Quantified the detector in business terms: 138 of 173 fraudulent holdout ads caught at 4 "
                 "false positives, against 0 caught by red-flag rules alone.",
@@ -123,27 +127,28 @@ PROJECTS = {
     },
     "churn": {
         "title": "Customer Churn Prediction & Retention Targeting",
-        "meta": "Python, scikit-learn, Pandas, Matplotlib | "
-        "github.com/sanakasripathirao/telco-churn-prediction | 2026",
+        "tools": "Python, scikit-learn, Pandas, Matplotlib",
+        "url": "https://github.com/sanakasripathirao/telco-churn-prediction",
+        "year": "2026",
         "bullets": [
-            "Trained a churn classifier on 7,043 customers (26.5% churn), selecting logistic regression over "
-            "random forest by 5-fold cross-validated ROC-AUC (0.847) and confirming 0.839 on held-out data, "
-            "catching 243 of 372 churners at 60% precision.",
-            "Kept preprocessing inside the pipeline and tuned the decision threshold on training folds only; "
-            "permutation importance put contract type first — 42.6% month-to-month churn against 2.8% for "
-            "two-year, a 15x gap worth roughly $205K as a retention decision.",
+            "Confirmed 0.839 ROC-AUC on held-out data, catching 243 of 372 churners at 60% precision, "
+            "after selecting logistic regression over random forest on 5-fold cross-validated ROC-AUC "
+            "(0.847).",
+            "Found a 15x churn gap — 42.6% month-to-month against 2.8% on two-year contracts, worth roughly "
+            "$205K as a retention decision — using permutation importance, with preprocessing kept inside "
+            "the pipeline and the threshold tuned on training folds only.",
         ],
     },
     "olist": {
         "title": "Olist E-Commerce: Delivery Performance Analysis",
-        "meta": "SQL (MySQL), Python, Pandas | "
-        "github.com/sanakasripathirao/olist-ecommerce-sql | 2026",
+        "tools": "SQL (MySQL), Python, Pandas",
+        "url": "https://github.com/sanakasripathirao/olist-ecommerce-sql",
+        "year": "2026",
         "bullets": [
-            "Modelled 99,441 orders across eight relational tables in SQL — joins, CTEs and window "
-            "functions — finding that late delivery drops the average review from 4.30 to 2.57 stars, with "
-            "53.9% of late orders scoring 1–2 stars against 9.2% on time.",
-            "Caught a confounded result and re-tested it on first orders only: 2.51% vs 3.04% repeat rate "
-            "(two-proportion z = -2.59, p = 0.0096).",
+            "Found that late delivery drops the average review from 4.30 to 2.57 stars by modelling 99,441 "
+            "orders across eight relational tables in SQL with joins, CTEs and window functions.",
+            "Caught a confounded loyalty result and re-tested it on first orders only, revealing a 2.51% vs "
+            "3.04% repeat rate (two-proportion z = -2.59, p = 0.0096).",
         ],
     },
 }
@@ -153,6 +158,7 @@ ROLES = [
         "slug": "MLEngineer",
         "file": "Sanaka_Sripathi_Rao_Resume_MLEngineer.pdf",
         "title": "Machine Learning Engineer",
+        "headline": "Python · scikit-learn · FastAPI · Docker · SQL",
         "summary": "Machine learning engineer with hands-on experience taking a model from raw data to a "
         "served, tested endpoint. Third-year B.Tech Data Science & AI student in Chennai and current data "
         "analytics intern at ElevanceSkills. Builds Python and scikit-learn pipelines with preprocessing "
@@ -175,6 +181,7 @@ ROLES = [
         "slug": "DataScience",
         "file": "Sanaka_Sripathi_Rao_Resume_DataScience.pdf",
         "title": "Data Scientist",
+        "headline": "Python · SQL · Statistics · scikit-learn · Power BI",
         "summary": "Data scientist with a statistics-first approach: leakage kept out of the pipeline, "
         "thresholds tuned on training folds only, base rates stated, and a confounded result caught and "
         "re-tested rather than published. Third-year B.Tech Data Science & AI student in Chennai and "
@@ -196,13 +203,13 @@ ROLES = [
         "slug": "AIEngineer",
         "file": "Sanaka_Sripathi_Rao_Resume_AIEngineer.pdf",
         "title": "AI Engineer",
+        "headline": "Natural Language Processing (NLP) · TF-IDF · FastAPI · Python",
         "summary": "Applied AI engineer focused on NLP systems end to end: text features, a served "
         "classifier, explanations a person can read, and guardrails around untrusted input. Third-year "
-        "B.Tech Data Science & AI student in Chennai and current data analytics intern at ElevanceSkills. "
-        "Explicit about what a model has seen and what it has not.",
+        "B.Tech Data Science & AI student in Chennai and current data analytics intern at ElevanceSkills.",
         "skills": [
-            ("NLP", "TF-IDF (word and character n-grams), text classification, negation handling, "
-             "token-level explanations, class imbalance"),
+            ("NLP", "Natural Language Processing (NLP), TF-IDF word and character n-grams, text "
+             "classification, negation handling, token-level explanations, class imbalance"),
             ("Machine learning", "scikit-learn (sklearn), logistic regression, ROC-AUC, PR-AUC, calibration, "
              "threshold selection, permutation importance"),
             ("Applied AI engineering", "FastAPI model serving, batch inference, human-in-the-loop evidence, "
@@ -217,6 +224,7 @@ ROLES = [
         "slug": "Analytics",
         "file": "Sanaka_Sripathi_Rao_Resume.pdf",
         "title": "Data Analyst",
+        "headline": "SQL · Python · Power BI · Excel · Data Visualization",
         "summary": "Data analyst who owns the full loop: query, validate, visualise, recommend — and writes "
         "down the limitations so the number is trusted. Third-year B.Tech Data Science & AI student in "
         "Chennai and current data analytics intern at ElevanceSkills, working in SQL and Power BI across a "
@@ -242,6 +250,10 @@ def esc(text: str) -> str:
     return html.escape(text, quote=False)
 
 
+def link(url: str, label: str | None = None) -> str:
+    return f'<a href="{html.escape(url)}">{esc(label or url)}</a>'
+
+
 def render_skills(skills) -> str:
     return "\n".join(
         f'  <p class="skill"><b>{esc(label)}:</b> {esc(value)}</p>' for label, value in skills
@@ -254,7 +266,7 @@ def render_project(key: str, variant: str) -> str:
     lis = "\n".join(f"    <li>{esc(b)}</li>" for b in bullets)
     return f"""  <div class="entry">
     <p class="head"><b>{esc(p['title'])}</b></p>
-    <p class="meta">{esc(p['meta'])}</p>
+    <p class="meta">{esc(p['tools'])} | {link(p['url'], p['url'].replace('https://', ''))} | {esc(p['year'])}</p>
     <ul>
 {lis}
     </ul>
@@ -277,9 +289,11 @@ def render(role: dict) -> str:
 
 <header>
   <h1>{esc(NAME)}</h1>
-  <p class="role">{esc(role['title'])}</p>
-  <p class="contact">{esc(LOCATION)} | {esc(PHONE)} | {esc(EMAIL)}</p>
-  <p class="contact">{esc(PROFILES)}</p>
+  <p class="role">{esc(role['title'])}<span class="pipe"> | </span><span class="headline">{esc(role['headline'])}</span></p>
+  <p class="contact">{esc(LOCATION)} | {esc(PHONE)} | {link('mailto:' + EMAIL, EMAIL)}</p>
+  <p class="contact">{link(SITE_URL, SITE_URL.replace('https://', ''))} |
+    {link(LINKEDIN, LINKEDIN.replace('https://', ''))} |
+    {link(GITHUB, GITHUB.replace('https://', ''))}</p>
 </header>
 
 <section>
