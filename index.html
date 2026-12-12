@@ -200,6 +200,21 @@
   .btn-ghost:hover{transform:translateY(-2px); border-color:var(--accent); color:var(--accent)}
   .btn-sm{padding:10px 16px; font-size:13px}
 
+  /* four role résumés, kept compact so they all sit in the hero */
+  .resume-chips{display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+  .chip-label{
+    font-family:var(--font-mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--faint); margin-right:2px;
+  }
+  .chip{
+    display:inline-flex; align-items:center; gap:6px; padding:9px 13px; border-radius:999px;
+    border:1px solid var(--line-strong); color:var(--ink); text-decoration:none;
+    font-size:12.5px; white-space:nowrap;
+    transition:transform .2s var(--ease), border-color .2s ease, color .2s ease;
+  }
+  .chip svg{width:12px; height:12px}
+  .chip:hover{transform:translateY(-1px); border-color:var(--accent); color:var(--accent)}
+
   /* ---------- hero ---------- */
   .hero{position:relative; padding:clamp(56px,8vw,108px) 0 clamp(44px,6vw,76px)}
   .hero-grid{
@@ -625,14 +640,21 @@
             View selected work
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-ghost" href="assets/Sanaka_Sripathi_Rao_Resume_DataScience.pdf?v=2026-12-12" download>
-            Data Science résumé
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="assets/Sanaka_Sripathi_Rao_Resume_MLEngineer.pdf?v=2026-12-12" download>
-            ML Engineer résumé
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-          </a>
+          <div class="resume-chips" aria-label="Download a résumé">
+            <span class="chip-label">Résumés</span>
+            <a class="chip" href="assets/Sanaka_Sripathi_Rao_Resume.pdf?v=2026-12-12" download>Analytics
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7 9l5 5 5-5"/></svg>
+            </a>
+            <a class="chip" href="assets/Sanaka_Sripathi_Rao_Resume_DataScience.pdf?v=2026-12-12" download>Data Science
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7 9l5 5 5-5"/></svg>
+            </a>
+            <a class="chip" href="assets/Sanaka_Sripathi_Rao_Resume_MLEngineer.pdf?v=2026-12-12" download>ML Engineer
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7 9l5 5 5-5"/></svg>
+            </a>
+            <a class="chip" href="assets/Sanaka_Sripathi_Rao_Resume_AIEngineer.pdf?v=2026-12-12" download>AI Engineer
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7 9l5 5 5-5"/></svg>
+            </a>
+          </div>
         </div>
         <div class="hero-meta">
           <span>Student &middot; open to data, AI &amp; ML internships</span>
@@ -852,27 +874,35 @@
       <div class="skills-grid reveal">
         <div class="skill-cell">
           <h3>Languages &amp; query</h3>
-          <p>Python &middot; SQL (MySQL) <span>— joins, CTEs, window functions</span></p>
+          <p>Python &middot; SQL (MySQL) <span>— joins, CTEs, window functions</span> &middot; JavaScript</p>
         </div>
         <div class="skill-cell">
-          <h3>Analysis</h3>
-          <p>Pandas, NumPy, EDA, data cleaning &amp; validation, descriptive statistics, hypothesis testing, correlation, time-series, sentiment analysis</p>
-        </div>
-        <div class="skill-cell">
-          <h3>BI &amp; reporting</h3>
-          <p>Power BI, Excel <span>(pivot tables, lookups, formulas)</span>, Matplotlib, IBM Cognos</p>
+          <h3>Data engineering</h3>
+          <p>Pandas, NumPy, REST API ingestion, regex-based extraction, concurrent requests, ETL-style pipelines, data validation &amp; cleaning</p>
         </div>
         <div class="skill-cell">
           <h3>Machine learning</h3>
-          <p>scikit-learn, TF-IDF text classification, class imbalance, cross-validation, ROC-AUC / PR-AUC, precision / recall, threshold tuning, permutation importance</p>
+          <p>scikit-learn, logistic regression, random forest, TF-IDF, feature engineering, class imbalance, cross-validation, ROC-AUC / PR-AUC, precision / recall, threshold tuning, calibration, permutation importance</p>
         </div>
         <div class="skill-cell">
-          <h3>Data &amp; APIs</h3>
-          <p>REST API ingestion, regex-based extraction, concurrent requests, FastAPI, SQLite, data validation &amp; cleaning</p>
+          <h3>Applied AI &amp; NLP</h3>
+          <p>Text classification, negation handling, token-level explanations, quoted evidence, human-in-the-loop review, input validation, SSRF-safe URL fetching</p>
+        </div>
+        <div class="skill-cell">
+          <h3>Statistics &amp; analysis</h3>
+          <p>Hypothesis testing, two-proportion z-tests, confidence intervals, base rates, confounding checks, EDA, correlation, time-series, sentiment analysis</p>
+        </div>
+        <div class="skill-cell">
+          <h3>Deployment &amp; serving</h3>
+          <p>FastAPI, Uvicorn, batch inference, joblib model artifacts, Docker, SQLite, pytest, background schedulers</p>
+        </div>
+        <div class="skill-cell">
+          <h3>BI &amp; reporting</h3>
+          <p>Power BI, Excel <span>(pivot tables, lookups, formulas)</span>, Matplotlib, IBM Cognos, KPI definition</p>
         </div>
         <div class="skill-cell">
           <h3>Tooling</h3>
-          <p>Git, GitHub, Jupyter Notebook, VS Code, ETL-style pipelines</p>
+          <p>Git, GitHub, Jupyter Notebook, VS Code, written documentation</p>
         </div>
       </div>
     </div>
