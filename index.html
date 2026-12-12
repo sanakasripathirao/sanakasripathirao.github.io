@@ -497,6 +497,17 @@
     display:flex; flex-wrap:wrap; justify-content:center; gap:8px 20px; margin-top:30px;
     font-family:var(--font-mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint);
   }
+  .resume-row{
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px 10px; margin-top:24px;
+    font-family:var(--font-mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint);
+  }
+  .resume-row .lbl{color:var(--faint)}
+  .resume-row .sep{color:var(--line-strong, var(--line))}
+  .resume-row a{
+    color:var(--muted); text-decoration:none; border-bottom:1px solid transparent;
+    transition:color .2s ease, border-color .2s ease;
+  }
+  .resume-row a:hover{color:var(--accent); border-bottom-color:var(--accent)}
 
   /* ---------- footer ---------- */
   .site-footer{border-top:1px solid var(--line); padding:30px 0 40px}
@@ -938,6 +949,16 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
           </a>
         </div>
+        <div class="resume-row">
+          <span class="lbl">Résumés</span>
+          <a href="assets/Sanaka_Sripathi_Rao_Resume.pdf" download>Analytics</a>
+          <span class="sep">&middot;</span>
+          <a href="assets/Sanaka_Sripathi_Rao_Resume_DataScience.pdf" download>Data Science</a>
+          <span class="sep">&middot;</span>
+          <a href="assets/Sanaka_Sripathi_Rao_Resume_MLEngineer.pdf" download>ML Engineer</a>
+          <span class="sep">&middot;</span>
+          <a href="assets/Sanaka_Sripathi_Rao_Resume_AIEngineer.pdf" download>AI Engineer</a>
+        </div>
         <div class="contact-meta">
           <span>Chennai, India</span>
           <span><a href="tel:+917013630109" style="text-decoration:none">+91 70136 30109</a></span>
@@ -956,6 +977,8 @@
       <a href="https://www.linkedin.com/in/sanakasripathirao" target="_blank" rel="noopener">LinkedIn</a>
       <a href="assets/Sanaka_Sripathi_Rao_Resume.pdf" download>Analytics CV</a>
       <a href="assets/Sanaka_Sripathi_Rao_Resume_DataScience.pdf" download>Data Science CV</a>
+      <a href="assets/Sanaka_Sripathi_Rao_Resume_MLEngineer.pdf" download>ML Engineer CV</a>
+      <a href="assets/Sanaka_Sripathi_Rao_Resume_AIEngineer.pdf" download>AI Engineer CV</a>
       <a href="mailto:sanakasai007@gmail.com">Email</a>
       <a href="#top">Back to top &uarr;</a>
     </div>
