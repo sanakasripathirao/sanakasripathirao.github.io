@@ -1,16 +1,22 @@
-"""Build the four one-page résumés from one template.
+"""Build the role résumés as ATS-oriented one-page PDFs.
 
 Usage:
     python build_resumes.py
 
-Each rôle is a dict of already-approved facts. Nothing here invents a number:
-every metric comes from the committed artefacts (artifacts/metrics.json in the
-InternShield repo, the churn and Olist notebooks/reports) and the current
-ElevanceSkills internship.
+Why this is shaped the way it is
+--------------------------------
+Applicant tracking systems parse text, not design. So these files are:
 
-The PDFs are printed by Microsoft Edge in headless mode, which is the only
-HTML-to-PDF renderer guaranteed to be present on this machine and which embeds
-the fonts correctly.
+* single column, top to bottom, with no tables, floats or CSS grid
+* standard section names (SUMMARY, TECHNICAL SKILLS, EXPERIENCE, PROJECTS,
+  EDUCATION, CERTIFICATIONS) that parsers look for
+* contact details in the page body, not a header/footer block
+* real selectable text (printed by headless Edge), never text inside images
+* keyword-explicit: each role names its own tools and methods in plain words,
+  with the common alternate spelling in brackets where it helps ("scikit-learn (sklearn)")
+
+Nothing here invents a number. Every metric comes from the committed artefacts:
+artifacts/metrics.json in the InternShield repo, and the churn / Olist reports.
 """
 
 from __future__ import annotations
@@ -30,19 +36,15 @@ EDGE_CANDIDATES = [
 ]
 
 NAME = "Sanaka Sripathi Rao"
-CONTACT = [
-    ("Chennai, India", None),
-    ("+91 70136 30109", None),
-    ("sanakasai007@gmail.com", None),
-    ("sanakasripathirao.github.io", "https://sanakasripathirao.github.io"),
-    ("linkedin.com/in/sanakasripathirao", "https://linkedin.com/in/sanakasripathirao"),
-    ("github.com/sanakasripathirao", "https://github.com/sanakasripathirao"),
-]
+LOCATION = "Chennai, India"
+PHONE = "+91 70136 30109"
+EMAIL = "sanakasai007@gmail.com"
+PROFILES = "sanakasripathirao.github.io | linkedin.com/in/sanakasripathirao | github.com/sanakasripathirao"
 
 EDUCATION = {
     "school": "B.Tech, Data Science and Artificial Intelligence (IBM collaboration program)",
-    "dates": "2024 – 2028",
     "place": "Dr. M.G.R. Educational and Research Institute, Chennai, India",
+    "dates": "2024 – 2028",
     "grade": "CGPA 8.3/10",
     "coursework": "Probability & Statistics, Database Management Systems, Python Programming, "
     "Machine Learning, Data Visualization",
@@ -50,11 +52,11 @@ EDUCATION = {
 
 EXPERIENCE = {
     "title": "Data Analytics Intern",
-    "org": "ElevanceSkills — project-based internship program",
+    "org": "ElevanceSkills (project-based internship program)",
     "dates": "Dec 2026 – Present",
     "bullets": [
         "Cleaned and validated 10,000+ app records and 60,000+ reviews across 33 categories over six "
-        "structured analytics tasks, logging every dropped row so the numbers are auditable rather than asserted.",
+        "structured analytics tasks, logging every dropped row so the numbers are auditable.",
         "Built a within-category composite ranking that corrects for apps holding high ratings on thin "
         "review volume, then cross-checked review sentiment against star ratings.",
         "Delivered an interactive dashboard for a non-technical audience and documented the dataset's 2018 "
@@ -63,66 +65,66 @@ EXPERIENCE = {
 }
 
 CERTS = [
-    ("Introduction to Python", "IBM", "2026"),
-    ("SQL for Data Analysis", "AVNL", "2026"),
-    ("Python for Data Science", "NPTEL", "2026"),
+    "Introduction to Python — IBM (2026)",
+    "SQL for Data Analysis — AVNL Institute of Learning, Ministry of Defence (2026)",
+    "Python for Data Science — NPTEL (2026)",
 ]
 
 PROJECTS = {
     "internshield": {
         "title": "InternShield — Live Internship Discovery & Scam Screening",
-        "tools": "Python, FastAPI, scikit-learn, SQLite",
-        "dates": "2026",
-        "links": ["github.com/sanakasripathirao/internshield"],
+        "meta": "Python, FastAPI, scikit-learn, TF-IDF, SQLite, JavaScript | "
+        "github.com/sanakasripathirao/internshield | 2026",
         "bullets": {
             "ml": [
                 "Built a live service that ingests 130+ current internships from Greenhouse and Ashby in "
-                "about 12 s, scores every description in one batched vectorizer pass, and serves a polling "
-                "dashboard while a 15-minute scheduler re-syncs in the background.",
-                "Trained the detector on 17,880 EMSCAD postings (866 fraudulent) using word 1–2 and "
-                "character 3–5 n-grams plus 14 rule features: 0.990 ROC-AUC and 0.931 PR-AUC on 3,576 "
-                "held-out ads at 0.97 precision, with the threshold chosen on validation only.",
-                "Shipped the operational parts: per-source status and latency, removal detection when a "
-                "complete board stops listing a role, a Dockerfile, and 16 pytest cases covering the policy, "
-                "expiry, SSRF and database layers.",
+                "about 12 seconds, scores every description in one batched vectorizer pass, and serves a "
+                "polling dashboard while a 15-minute scheduler re-syncs in the background.",
+                "Trained the scam classifier on 17,880 EMSCAD postings (866 fraudulent) using word 1–2 and "
+                "character 3–5 n-grams plus 14 red-flag features: 0.990 ROC-AUC and 0.931 PR-AUC on 3,576 "
+                "held-out ads at 0.972 precision and 0.798 recall, with the threshold chosen on a "
+                "validation split only.",
+                "Shipped the operational layer: a FastAPI inference endpoint, per-source status and latency, "
+                "removal detection when a complete board stops listing a role, a Docker image, and 16 pytest "
+                "tests covering the policy, expiry, SSRF and database layers.",
             ],
             "ds": [
-                "Evaluated a fraud classifier under a 4.8% base rate — threshold picked on a validation split, "
-                "holdout scored once — and reported ROC-AUC 0.990, PR-AUC 0.931 and Brier 0.013 instead of an "
-                "accuracy that a 95% majority class would flatter.",
+                "Evaluated a fraud classifier under a 4.8% base rate — threshold picked on a validation "
+                "split, holdout scored once — and reported ROC-AUC 0.990, PR-AUC 0.931 and Brier 0.013 "
+                "instead of an accuracy that a 95% majority class would flatter.",
                 "Tested the obvious baseline first: the 14 red-flag rules alone caught 0 of 173 fraudulent "
                 "holdout ads while the model caught 138, so the rules ship as quoted evidence rather than as "
                 "the detector.",
-                "Made the live feed measurable: first/last-seen timestamps, per-source success and latency, and "
-                "removal detection, so the dashboard separates what is current from what is merely stored.",
+                "Made the live feed measurable: first- and last-seen timestamps, per-source success and "
+                "latency, and removal detection, so the dashboard separates what is current from what is "
+                "merely stored.",
             ],
             "ai": [
                 "Built an applied NLP classifier for recruitment fraud — TF-IDF word 1–2 and character 3–5 "
-                "grams plus 14 interpretable rule features — reaching 0.990 ROC-AUC and 0.931 PR-AUC on 3,576 "
-                "held-out postings.",
+                "n-grams plus 14 interpretable rule features — reaching 0.990 ROC-AUC and 0.931 PR-AUC on "
+                "3,576 held-out postings.",
                 "Treated explanation as an output: per-token logistic-regression contributions beside the exact "
-                "quoted sentence that matched a rule, with negation handling so 'we will never ask you to pay "
-                "a fee' is not flagged.",
-                "Hardened the inference surface: SSRF-safe URL fetching with scheme, port, private-IP and NAT64 "
-                "checks, a 2 MB cap, and a 300-character floor before a fetched page may produce a score.",
+                "quoted sentence that matched a rule, with negation handling so \"we will never ask you to pay "
+                "a fee\" is not flagged.",
+                "Hardened the inference surface: SSRF-safe URL fetching with scheme, port, private-IP and "
+                "NAT64 checks, a 2 MB response cap, and a 300-character floor before a fetched page may "
+                "produce a score.",
             ],
             "analytics": [
-                "Built the measurement layer for a live internship feed — first/last-seen timestamps, per-source "
-                "success, latency and removal detection — so a dashboard can separate current listings from "
-                "stale ones instead of implying everything is fresh.",
-                "Quantified the detector in business terms: 138 of 173 fraudulent holdout ads caught at 4 false "
-                "positives, against 0 caught by red-flag rules alone, which is the number that decides whether "
-                "the screen is worth showing a student.",
-                "Documented the base-rate gap between the 4.8% training set and live employer boards, so a low "
-                "score is read as 'no signal' rather than as a clearance.",
+                "Built the measurement layer for a live internship feed — first/last-seen timestamps, "
+                "per-source success, latency and removal detection — so a dashboard can separate current "
+                "listings from stale ones.",
+                "Quantified the detector in business terms: 138 of 173 fraudulent holdout ads caught at 4 "
+                "false positives, against 0 caught by red-flag rules alone.",
+                "Documented the base-rate gap between the 4.8% training set and live employer boards, so a "
+                "low score reads as \"no signal\" rather than as a clearance.",
             ],
         },
     },
     "churn": {
         "title": "Customer Churn Prediction & Retention Targeting",
-        "tools": "Python, scikit-learn, Pandas",
-        "dates": "2026",
-        "links": ["github.com/sanakasripathirao/telco-churn-prediction"],
+        "meta": "Python, scikit-learn, Pandas, Matplotlib | "
+        "github.com/sanakasripathirao/telco-churn-prediction | 2026",
         "bullets": [
             "Trained a churn classifier on 7,043 customers (26.5% churn), selecting logistic regression over "
             "random forest by 5-fold cross-validated ROC-AUC (0.847) and confirming 0.839 on held-out data, "
@@ -134,15 +136,14 @@ PROJECTS = {
     },
     "olist": {
         "title": "Olist E-Commerce: Delivery Performance Analysis",
-        "tools": "SQL (MySQL), Python, Pandas",
-        "dates": "2026",
-        "links": ["github.com/sanakasripathirao/olist-ecommerce-sql"],
+        "meta": "SQL (MySQL), Python, Pandas | "
+        "github.com/sanakasripathirao/olist-ecommerce-sql | 2026",
         "bullets": [
-            "Modelled 99,441 orders across eight relational tables in SQL — joins, CTEs and window functions — "
-            "finding that late delivery drops the average review from 4.30 to 2.57 stars, with 53.9% of late "
-            "orders scoring 1–2 stars against 9.2% on time.",
+            "Modelled 99,441 orders across eight relational tables in SQL — joins, CTEs and window "
+            "functions — finding that late delivery drops the average review from 4.30 to 2.57 stars, with "
+            "53.9% of late orders scoring 1–2 stars against 9.2% on time.",
             "Caught a confounded result and re-tested it on first orders only: 2.51% vs 3.04% repeat rate "
-            "(two-proportion z = −2.59, p = 0.0096).",
+            "(two-proportion z = -2.59, p = 0.0096).",
         ],
     },
 }
@@ -152,84 +153,87 @@ ROLES = [
         "slug": "MLEngineer",
         "file": "Sanaka_Sripathi_Rao_Resume_MLEngineer.pdf",
         "title": "Machine Learning Engineer",
-        "summary": "Machine-learning engineer in training, focused on systems that keep running after the "
-        "notebook closes. Third-year B.Tech Data Science & AI student in Chennai and current data "
-        "analytics intern at ElevanceSkills. Ships Python and scikit-learn behind FastAPI, with "
-        "preprocessing inside the pipeline, thresholds chosen on validation data, batch inference and "
-        "tests around the parts that break quietly.",
+        "summary": "Machine learning engineer with hands-on experience taking a model from raw data to a "
+        "served, tested endpoint. Third-year B.Tech Data Science & AI student in Chennai and current data "
+        "analytics intern at ElevanceSkills. Builds Python and scikit-learn pipelines with preprocessing "
+        "inside the pipeline, evaluation that does not leak, and batch inference behind FastAPI.",
         "skills": [
-            ("Languages", "Python, SQL (MySQL), JavaScript (vanilla)"),
-            ("ML", "scikit-learn, TF-IDF, logistic regression, class imbalance, cross-validation, "
-                    "ROC-AUC / PR-AUC, threshold selection, calibration (Brier), permutation importance"),
-            ("Serving", "FastAPI, uvicorn, async httpx, batch inference, joblib artifacts, SQLite, Docker, pytest"),
-            ("Data", "Pandas, NumPy, REST API ingestion, SQL joins / CTEs / window functions"),
-            ("Tooling", "Git, GitHub Actions, Jupyter, VS Code, Power BI"),
+            ("Languages", "Python, SQL (MySQL), JavaScript, HTML/CSS"),
+            ("Machine learning", "scikit-learn (sklearn), logistic regression, random forest, TF-IDF, "
+             "feature engineering, class imbalance, cross-validation, ROC-AUC, PR-AUC, precision and recall, "
+             "threshold selection, calibration (Brier score), permutation importance"),
+            ("ML engineering", "FastAPI, Uvicorn, REST API serving, batch inference, joblib model artifacts, "
+             "SQLite, Docker, pytest, Git"),
+            ("Data engineering", "Pandas, NumPy, REST API ingestion, ETL-style pipelines, data validation, "
+             "SQL joins / CTEs / window functions"),
+            ("Tooling", "GitHub, Jupyter Notebook, VS Code, Power BI"),
         ],
-        "project_order": ["internshield", "churn", "olist"],
-        "project_variant": "ml",
+        "order": ["internshield", "churn", "olist"],
+        "variant": "ml",
     },
     {
         "slug": "DataScience",
         "file": "Sanaka_Sripathi_Rao_Resume_DataScience.pdf",
         "title": "Data Scientist",
-        "summary": "Statistics-first data scientist in training: third-year B.Tech Data Science & AI student "
-        "in Chennai, currently a data analytics intern at ElevanceSkills. Builds analyses where the "
-        "evaluation is as careful as the model — leakage kept out of the pipeline, thresholds tuned on "
-        "training folds, base rates stated, and a confounded result caught and re-tested rather than "
-        "published.",
+        "summary": "Data scientist with a statistics-first approach: leakage kept out of the pipeline, "
+        "thresholds tuned on training folds only, base rates stated, and a confounded result caught and "
+        "re-tested rather than published. Third-year B.Tech Data Science & AI student in Chennai and "
+        "current data analytics intern at ElevanceSkills.",
         "skills": [
             ("Languages", "Python, SQL (MySQL)"),
             ("Statistics", "hypothesis testing, two-proportion z-tests, p-values, confidence intervals, "
-                           "base rates, confounding checks"),
-            ("Machine learning", "scikit-learn, logistic regression, random forest, feature engineering, "
-                                 "cross-validation, ROC-AUC / PR-AUC, calibration, threshold tuning"),
-            ("Data & visualisation", "Pandas, NumPy, Matplotlib, Power BI, Jupyter Notebook"),
-            ("Tooling", "Git, GitHub, REST APIs, SQL joins / CTEs / window functions"),
+             "base rates, confounding checks, descriptive statistics, experiment design"),
+            ("Machine learning", "scikit-learn (sklearn), logistic regression, random forest, feature "
+             "engineering, cross-validation, ROC-AUC, PR-AUC, calibration, threshold tuning, permutation "
+             "importance"),
+            ("Data and visualisation", "Pandas, NumPy, Matplotlib, Power BI, Microsoft Excel, Jupyter Notebook"),
+            ("Tooling", "Git, GitHub, REST APIs, SQL joins / CTEs / window functions, ETL-style pipelines"),
         ],
-        "project_order": ["churn", "olist", "internshield"],
-        "project_variant": "ds",
+        "order": ["churn", "olist", "internshield"],
+        "variant": "ds",
     },
     {
         "slug": "AIEngineer",
         "file": "Sanaka_Sripathi_Rao_Resume_AIEngineer.pdf",
         "title": "AI Engineer",
-        "summary": "Applied-AI engineer in training: third-year B.Tech Data Science & AI student in Chennai, "
-        "currently a data analytics intern at ElevanceSkills. Works end to end on NLP systems — text "
-        "features, a served classifier, explanations a person can read, and the guardrails around "
-        "untrusted input. Careful about what a model has actually seen, and explicit about what it has not.",
+        "summary": "Applied AI engineer focused on NLP systems end to end: text features, a served "
+        "classifier, explanations a person can read, and guardrails around untrusted input. Third-year "
+        "B.Tech Data Science & AI student in Chennai and current data analytics intern at ElevanceSkills. "
+        "Explicit about what a model has seen and what it has not.",
         "skills": [
             ("NLP", "TF-IDF (word and character n-grams), text classification, negation handling, "
-                    "token-level explanations, class imbalance"),
-            ("ML", "scikit-learn, logistic regression, ROC-AUC / PR-AUC, calibration, threshold selection, "
-                   "permutation importance"),
-            ("Applied AI", "FastAPI serving, batch inference, human-in-the-loop evidence, SSRF-safe fetching, "
-                           "input validation, guardrails"),
-            ("Data", "Python, SQL (MySQL), Pandas, NumPy, SQLite, REST APIs"),
-            ("Tooling", "Git, GitHub, Docker, pytest, Jupyter, VS Code"),
+             "token-level explanations, class imbalance"),
+            ("Machine learning", "scikit-learn (sklearn), logistic regression, ROC-AUC, PR-AUC, calibration, "
+             "threshold selection, permutation importance"),
+            ("Applied AI engineering", "FastAPI model serving, batch inference, human-in-the-loop evidence, "
+             "input validation, SSRF-safe URL fetching, guardrails, Docker"),
+            ("Languages and data", "Python, SQL (MySQL), Pandas, NumPy, SQLite, REST APIs"),
+            ("Tooling", "Git, GitHub, pytest, Jupyter Notebook, VS Code"),
         ],
-        "project_order": ["internshield", "churn", "olist"],
-        "project_variant": "ai",
+        "order": ["internshield", "churn", "olist"],
+        "variant": "ai",
     },
     {
         "slug": "Analytics",
         "file": "Sanaka_Sripathi_Rao_Resume.pdf",
         "title": "Data Analyst",
-        "summary": "Data analyst with a bias toward decisions rather than dashboards for their own sake. "
-        "Third-year B.Tech Data Science & AI student in Chennai and current data analytics intern at "
-        "ElevanceSkills, working in SQL and Excel / Power BI across a 10,000-app, 60,000-review dataset. "
-        "Comfortable owning the full loop — query, validate, visualise, recommend — and writing down the "
-        "limitations so the number is trusted.",
+        "summary": "Data analyst who owns the full loop: query, validate, visualise, recommend — and writes "
+        "down the limitations so the number is trusted. Third-year B.Tech Data Science & AI student in "
+        "Chennai and current data analytics intern at ElevanceSkills, working in SQL and Power BI across a "
+        "10,000-app, 60,000-review dataset.",
         "skills": [
-            ("Languages & query", "Python, SQL (MySQL)"),
-            ("Analysis", "Pandas, NumPy, exploratory data analysis, data cleaning & validation, descriptive "
-                         "statistics, hypothesis testing, correlation analysis, sentiment analysis, "
-                         "metric and KPI definition"),
-            ("BI & reporting", "Power BI, Microsoft Excel (pivot tables, lookups, formulas), Matplotlib, IBM Cognos"),
+            ("Languages and query", "Python, SQL (MySQL)"),
+            ("Analysis", "Pandas, NumPy, exploratory data analysis, data cleaning and validation, "
+             "descriptive statistics, hypothesis testing, correlation analysis, sentiment analysis, "
+             "metric and KPI definition"),
+            ("BI and reporting", "Power BI, Microsoft Excel (pivot tables, lookups, formulas), Matplotlib, "
+             "IBM Cognos"),
             ("Delivery", "Git, GitHub, Jupyter Notebook, REST APIs, ETL-style pipelines, written communication"),
-            ("Modelling", "scikit-learn, logistic regression, cross-validation, ROC-AUC, threshold tuning"),
+            ("Modelling", "scikit-learn (sklearn), logistic regression, cross-validation, ROC-AUC, "
+             "threshold tuning"),
         ],
-        "project_order": ["olist", "churn", "internshield"],
-        "project_variant": "analytics",
+        "order": ["olist", "churn", "internshield"],
+        "variant": "analytics",
     },
 ]
 
@@ -238,52 +242,29 @@ def esc(text: str) -> str:
     return html.escape(text, quote=False)
 
 
-def contact_line() -> str:
-    """Two tidy rows: how to reach him, then where to read more.
-
-    Splitting deliberately stops a long phone number wrapping mid-number.
-    """
-    rows = [CONTACT[:3], CONTACT[3:]]
-    out = []
-    for row in rows:
-        parts = []
-        for label, href in row:
-            body = f'<a href="{href}">{esc(label)}</a>' if href else esc(label)
-            parts.append(body)
-        out.append('<span class="dot">·</span>'.join(parts))
-    return "\n  ".join(f'<span class="row">{r}</span>' for r in out)
+def render_skills(skills) -> str:
+    return "\n".join(
+        f'  <p class="skill"><b>{esc(label)}:</b> {esc(value)}</p>' for label, value in skills
+    )
 
 
 def render_project(key: str, variant: str) -> str:
     p = PROJECTS[key]
     bullets = p["bullets"][variant] if isinstance(p["bullets"], dict) else p["bullets"]
-    links = " · ".join(esc(link) for link in p["links"])
-    lis = "\n".join(f"        <li>{esc(b)}</li>" for b in bullets)
-    return f"""      <div class="entry">
-        <div class="line">
-          <span class="left">{esc(p['title'])}</span>
-          <span class="right">{esc(p['dates'])}</span>
-        </div>
-        <div class="sub">{esc(p['tools'])}<span class="sep">|</span><span class="link">{links}</span></div>
-        <ul>
+    lis = "\n".join(f"    <li>{esc(b)}</li>" for b in bullets)
+    return f"""  <div class="entry">
+    <p class="head"><b>{esc(p['title'])}</b></p>
+    <p class="meta">{esc(p['meta'])}</p>
+    <ul>
 {lis}
-        </ul>
-      </div>"""
+    </ul>
+  </div>"""
 
 
 def render(role: dict) -> str:
-    skills = "\n".join(
-        f"        <dt>{esc(label)}</dt><dd>{esc(value)}</dd>"
-        for label, value in role["skills"]
-    )
-    projects = "\n".join(render_project(k, role["project_variant"]) for k in role["project_order"])
-    exp = "\n".join(f"        <li>{esc(b)}</li>" for b in EXPERIENCE["bullets"])
-    certs = '<span class="sep">·</span>'.join(
-        f"{esc(name)} — {esc(org)}" for name, org, _ in CERTS
-    )
-    years = {year for _, _, year in CERTS}
-    if len(years) == 1:
-        certs += f'<span class="sep">·</span>{esc(next(iter(years)))}'
+    projects = "\n".join(render_project(k, role["variant"]) for k in role["order"])
+    exp = "\n".join(f"    <li>{esc(b)}</li>" for b in EXPERIENCE["bullets"])
+    certs = " | ".join(esc(c) for c in CERTS)
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -293,32 +274,28 @@ def render(role: dict) -> str:
 <link rel="stylesheet" href="../resume.css">
 </head>
 <body>
+
 <header>
-  <h1 class="name">{esc(NAME)}</h1>
-  <div class="role">{esc(role['title'])}</div>
-  <div class="contact">{contact_line()}</div>
+  <h1>{esc(NAME)}</h1>
+  <p class="role">{esc(role['title'])}</p>
+  <p class="contact">{esc(LOCATION)} | {esc(PHONE)} | {esc(EMAIL)}</p>
+  <p class="contact">{esc(PROFILES)}</p>
 </header>
 
 <section>
   <h2>Summary</h2>
-  <p class="summary">{esc(role['summary'])}</p>
+  <p>{esc(role['summary'])}</p>
 </section>
 
 <section>
   <h2>Technical Skills</h2>
-  <dl class="skills">
-{skills}
-  </dl>
+{render_skills(role['skills'])}
 </section>
 
 <section>
   <h2>Experience</h2>
   <div class="entry">
-    <div class="line">
-      <span class="left">{esc(EXPERIENCE['title'])}</span>
-      <span class="right">{esc(EXPERIENCE['dates'])}</span>
-    </div>
-    <div class="sub">{esc(EXPERIENCE['org'])}</div>
+    <p class="head"><b>{esc(EXPERIENCE['title'])}</b>, {esc(EXPERIENCE['org'])} — {esc(EXPERIENCE['dates'])}</p>
     <ul>
 {exp}
     </ul>
@@ -331,17 +308,19 @@ def render(role: dict) -> str:
 </section>
 
 <section>
-  <h2>Education &amp; Certifications</h2>
+  <h2>Education</h2>
   <div class="entry">
-    <div class="line">
-      <span class="left">{esc(EDUCATION['school'])}</span>
-      <span class="right">{esc(EDUCATION['dates'])}</span>
-    </div>
-    <div class="sub">{esc(EDUCATION['place'])}<span class="sep">|</span>{esc(EDUCATION['grade'])}</div>
-    <div class="sub">Relevant coursework: {esc(EDUCATION['coursework'])}</div>
+    <p class="head"><b>{esc(EDUCATION['school'])}</b> — {esc(EDUCATION['dates'])}</p>
+    <p class="meta">{esc(EDUCATION['place'])} | {esc(EDUCATION['grade'])}</p>
+    <p class="meta">Relevant coursework: {esc(EDUCATION['coursework'])}</p>
   </div>
-  <p class="certs">Certifications: {certs}</p>
 </section>
+
+<section>
+  <h2>Certifications</h2>
+  <p class="cert">{certs}</p>
+</section>
+
 </body>
 </html>
 """

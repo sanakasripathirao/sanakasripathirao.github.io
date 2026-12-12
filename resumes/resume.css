@@ -1,4 +1,6 @@
-/* A4 résumé stylesheet — printed by Edge headless (see build_resumes.py). */
+/* ATS-oriented résumé stylesheet — one column, no tables, no floats.
+   Printed to A4 by headless Edge (see build_resumes.py). */
+
 @page { size: A4; margin: 0; }
 
 * { box-sizing: border-box; }
@@ -7,100 +9,63 @@ html, body { margin: 0; padding: 0; }
 
 body {
   width: 210mm;
-  padding: 11mm 14mm 9mm;
-  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  font-size: 8.85pt;
-  line-height: 1.3;
-  color: #1b1b1b;
+  padding: 12mm 14mm 11mm;
+  font-family: Calibri, Carlito, "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.26;
+  color: #000;
+  /* Keep "fi"/"fl" as two characters so text extraction never yields a ligature
+     glyph that some parsers turn into "classi?er". */
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
 
-header {
-  border-bottom: 1.1pt solid #1b1b1b;
-  padding-bottom: 2mm;
-}
+header { padding-bottom: 3mm; border-bottom: 1pt solid #000; }
 
-.name {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 23.5pt;
-  font-weight: 600;
-  letter-spacing: .035em;
+h1 {
   margin: 0;
-  line-height: 1.05;
+  font-size: 19pt;
+  font-weight: 700;
+  letter-spacing: .01em;
+  line-height: 1.1;
 }
 
 .role {
-  margin-top: 1.2mm;
-  font-size: 8.7pt;
-  font-weight: 600;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: #8a6a2f;
+  margin: 1mm 0 1.6mm;
+  font-size: 10.6pt;
+  font-weight: 700;
 }
 
-.contact {
-  margin-top: 1.5mm;
-  font-size: 8.5pt;
-  color: #3a3a3a;
-}
+.contact { margin: 0 0 .3mm; font-size: 9.3pt; color: #111; }
 
-.contact .item { margin-right: 2.4mm; }
-.contact .dot { color: #b9a887; margin-right: 2.4mm; }
-.contact .row { white-space: nowrap; }
-.contact .row + .row { margin-left: 0; display: block; }
-.contact a { color: inherit; text-decoration: none; }
-
-section { margin-top: 2mm; }
+section { margin-top: 2.6mm; }
 
 h2 {
-  margin: 0 0 1.1mm;
-  padding-bottom: .7mm;
-  font-size: 8.1pt;
+  margin: 0 0 1.2mm;
+  padding-bottom: .5mm;
+  font-size: 9.6pt;
   font-weight: 700;
-  letter-spacing: .18em;
+  letter-spacing: .08em;
   text-transform: uppercase;
-  color: #8a6a2f;
-  border-bottom: .5pt solid #d8c9ae;
+  color: #000;
+  border-bottom: .6pt solid #8a8a8a;
 }
 
-.summary { margin: 0; font-size: 9.15pt; }
+p { margin: 0 0 1mm; }
 
-.entry { margin-bottom: 1.8mm; }
+.skill { margin: 0 0 .5mm; }
+.skill b { font-weight: 700; }
+
+.entry { margin-bottom: 2.2mm; }
 .entry:last-child { margin-bottom: 0; }
 
-.line {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 5mm;
-}
+.head { margin: 0; font-size: 10.1pt; }
+.meta { margin: .2mm 0 0; font-size: 8.9pt; color: #1a1a1a; }
 
-.line .left { font-weight: 600; font-size: 9.7pt; }
-.line .right { font-size: 8.35pt; color: #5a5a5a; white-space: nowrap; }
+ul { margin: .8mm 0 0; padding-left: 4.4mm; }
+li { margin: 0 0 .7mm; }
+li::marker { color: #000; }
 
-.sub { margin-top: .5mm; font-size: 8.55pt; color: #505050; }
-.sub .sep { color: #b9a887; margin: 0 1.1mm; }
-
-.link {
-  font-size: 8.15pt;
-  color: #6b5a3e;
-  margin-top: .3mm;
-}
-
-ul { margin: .75mm 0 0; padding-left: 3.5mm; }
-li { margin: 0 0 .45mm; }
-li::marker { color: #b9a887; }
-
-.skills {
-  display: grid;
-  grid-template-columns: 33mm 1fr;
-  row-gap: .85mm;
-  column-gap: 2mm;
-}
-
-.skills dt { font-weight: 600; font-size: 8.55pt; color: #2f2f2f; }
-.skills dd { margin: 0; font-size: 8.75pt; }
-
-.certs { font-size: 8.55pt; color: #333; }
-.certs .sep { color: #b9a887; margin: 0 1.2mm; }
+.cert { margin: 0 0 .4mm; font-size: 9.2pt; }
