@@ -78,7 +78,7 @@ CERTS = [
 PROJECTS = {
     "internshield": {
         "title": "InternShield — Live Internship Discovery & Scam Screening",
-        "tools": "Python, FastAPI, scikit-learn, TF-IDF, SQLite, JavaScript",
+        "tools": "Python, FastAPI, scikit-learn, TF-IDF, SQLite",
         "url": "https://github.com/sanakasripathirao/internshield",
         "year": "2026",
         "bullets": {
@@ -164,7 +164,7 @@ ROLES = [
         "analytics intern at ElevanceSkills. Builds Python and scikit-learn pipelines with preprocessing "
         "inside the pipeline, evaluation that does not leak, and batch inference behind FastAPI.",
         "skills": [
-            ("Languages", "Python, SQL (MySQL), JavaScript, HTML/CSS"),
+            ("Languages", "Python, SQL (MySQL), HTML/CSS"),
             ("Machine learning", "scikit-learn (sklearn), logistic regression, random forest, TF-IDF, "
              "feature engineering, class imbalance, cross-validation, ROC-AUC, PR-AUC, precision and recall, "
              "threshold selection, calibration (Brier score), permutation importance"),
